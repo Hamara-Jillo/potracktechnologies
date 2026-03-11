@@ -1,0 +1,2116 @@
+:root {
+    --background: #f6fbff;      /* page background (light) */
+    --foreground: #071427;      /* main text (dark) */
+    --card: #ffffff;            /* card backgrounds */
+    --primary: #0aaed7;         /* accent cyan */
+    --secondary: #bd0000;
+    --accent: #0b4a7d;
+    --border: #e1e8ee;          /* light border */
+    --muted: #476074;           /* muted text */
+}
+
+/* Typography scale (responsive via media queries below)
+   Four categories: large (>=1200px), medium (992-1199), small/tablet (768-991), mobile (<=767)
+*/
+:root {
+    --fs-h1: 4.5rem;    /* large hero title */
+    --fs-h2: 2.25rem;
+    --fs-h3: 1.4rem;
+    --fs-body: 1rem;
+    --fs-chip: 0.95rem;
+    --fs-value: 0.85rem;
+    --fs-stat: 2.25rem;
+    --logo-size: 1.4rem;
+}
+
+
+/* Load Agency font from local assets */
+@font-face {
+    font-family: 'AgencyFB';
+    src: url('assets/font/AgencyFB-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+/* SEO Readability Fix */
+p {
+    font-size: 1.1rem;
+    color: var(--foreground) !important; /* Ensure it's not faint/muted */
+    line-height: 1.6;
+}
+
+/* Global Lucide Icon Size Increase for better UI/UX */
+[data-lucide] {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2px;
+}
+
+/* Feature card icon sizes */
+.icon-circle svg {
+    width: 32px;
+    height: 32px;
+}
+/* Prevent layout shift when vertical scrollbar appears/disappears */
+html {margin: none; padding: none; scroll-padding-top: 100px; 
+    scroll-behavior: smooth;}
+
+#services, #about, #contact, #blueprint {
+    /* These values should match your header height */
+    scroll-margin-top: 100px; 
+}
+h1, h2, h3, .logo {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Update in style.css */
+p, .text-muted {
+    color:  var(--background) !important; /* Darker, more professional gray */
+    font-weight: 600;  
+    font-size: larger;         /* Increased from standard weight */
+    line-height: 1.7;           /* Better spacing for readability */
+}
+p, .text-muted, .lead {
+    color: #2c3e50 !important; /* Darker charcoal for better contrast */
+    font-size: larger;         /* Increased from standard size */
+    font-weight: 600 !important; /* Increased from 400 */
+    line-height: 1.8;
+}
+
+.carousel-caption-custom p.lead {
+    color: #ffffff !important; /* Bright white for carousel readability */
+    font-weight: 600 !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+/* Centering the Carousel Caption Content */
+.carousel-caption-custom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers all flex items including buttons */
+    justify-content: center;
+}
+
+/* Ensure images cover the hero area even if aspect ratio differs */
+.carousel-img-container img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.4); /* Makes text pop if images are bright */
+}
+
+/* --- Carousel Navigation Fix --- */
+.custom-nav {
+    width: 50px !important;
+    height: 50px !important;
+    background: rgba(11, 74, 125, 0.1) !important; /* Light Potrack Blue */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7; /* Increased visibility so they are not hidden */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 15;
+}
+
+/* Position arrows at the extreme edges */
+.carousel-control-prev.custom-nav { left: 20px; }
+.carousel-control-next.custom-nav { right: 20px; }
+
+/* Icon Styling */
+.custom-nav i {
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect: Potrack Blue Background and Red Border */
+.custom-nav:hover {
+    opacity: 1;
+    background: #0b4a7d !important; /* Potrack Blue */
+    border-color: #bd0000 !important; /* Potrack Red */
+    box-shadow: 0 0 15px rgba(189, 0, 0, 0.5);
+}
+
+.custom-nav:hover i {
+    transform: scale(1.2);
+}
+
+/* Hide on mobile to prevent obscuring text on small screens */
+@media (max-width: 768px) {
+    .custom-nav {
+        display: none !important;
+    }
+}
+
+/* Mobile Menu Overlay */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    backdrop-filter: blur(2px); /* Subtle blur for a premium feel */
+    z-index: 998; /* Just below the mobile menu (999) */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+/* Tech Chip Container */
+/* Base Tech Chip */
+.tech-chip {
+    background: #ffffff;
+    padding: 18px 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid #e1e8ee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+/* Blue Style */
+.chip-blue { border-bottom: 3px solid #0b4a7d; }
+.chip-blue i { color: #0b4a7d; }
+.chip-blue:hover { background: #0b4a7d; border-color: #0b4a7d; }
+
+/* Red Style */
+.chip-red { border-bottom: 3px solid #bd0000; }
+.chip-red i { color: #bd0000; }
+.chip-red:hover { background: #bd0000; border-color: #bd0000; }
+
+/* Gray Style (Neutral Tech) */
+.chip-gray { border-bottom: 3px solid #476074; }
+.chip-gray i { color: #476074; }
+.chip-gray:hover { background: #476074; border-color: #476074; }
+
+/* Global Hover Text Transformation */
+.tech-chip:hover span, 
+.tech-chip:hover i {
+    color: #ffffff !important;
+}
+
+.tech-chip:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.tech-chip span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #071427;
+    letter-spacing: 0.5px;
+}
+
+.italic.text-muted {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    color: #0b4a7d !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-style: normal; /* Cleaner for tech sites */
+}
+
+.border-primary.border-4 {
+    border-left: 4px solid #bd0000 !important; /* Use Red for the accent bar */
+}
+/* Ensure icons are re-rendered after dynamic changes */
+
+/* Show overlay when menu is active */
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile Navigation Links Container */
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    padding: 80px 25px; /* Space for the header */
+    gap: 10px;
+}
+
+/* Individual Link - Inactive State */
+.mobile-nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0b4a7d !important; /* Brand Blue */
+    text-decoration: none !important; /* No underline */
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 4px solid transparent; /* Placeholder for active state */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Active/Hover State (Red) */
+.mobile-nav-links a:hover, 
+.mobile-nav-links a.active {
+    color: #bd0000 !important; /* Brand Red */
+    background: rgba(189, 0, 0, 0.05); /* Very faint red wash */
+    border-left: 4px solid #bd0000; /* Bold Red indicator */
+    padding-left: 30px; /* Slight push to the right for "breathing" */
+}
+
+/* Add a subtle separator between items */
+.mobile-nav-links a:not(:last-child) {
+    margin-bottom: 5px;
+}
+/* Button Glow Effect for centered button */
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(10, 174, 215, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shadow-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(10, 174, 215, 0.6);
+}
+.hero p.lead {
+    font-weight: 600;           /* Extra weight for hero intro */
+    color: var(--foreground);   /* Full contrast for the hero section */
+    font-size: larger;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.ash-grey { color: #607d8b; }
+.brick-red { color: #bd0000; }
+.navy-blue { color: #0b4a7d; }
+
+/* This targets all Lucide icons globally */
+[data-lucide], svg.lucide {
+    width: 32px;  /* Increase as needed */
+    height: 32px; /* Keep height same as width for 1:1 ratio */
+    stroke-width: 2px; /* Optional: Makes the lines thicker or thinner */
+}
+/* Animations */
+@keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+/* Fixed bottom-centered scroll indicator */
+.scroll-indicator {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    color: var(--muted);
+    z-index: 800;
+    transition: opacity 0.36s ease, transform 0.36s ease;
+}
+
+.scroll-indicator span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+/* Downward pointing triangle arrow */
+.scroll-arrow {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 14px solid var(--primary);
+    opacity: 0.95;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Hide indicator when `.hidden` is present */
+.scroll-indicator.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+    pointer-events: none;
+}
+
+/* Slightly reduce on small screens */
+@media (max-width: 480px) {
+    .scroll-indicator { bottom: 18px; }
+    .scroll-arrow { border-left-width: 8px; border-right-width: 8px; border-top-width: 12px; }
+}
+
+/* Highlight applied to an element after it's scrolled into view via nav */
+.scrolled-into-view {
+    box-shadow: 0 10px 40px rgba(10,174,215,0.12);
+    border-radius: 8px;
+    transform: translateY(-4px);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.scrolled-into-view:focus {
+    outline: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.12;
+    animation: scan-line 3s linear infinite;
+    z-index: 100;
+}
+
+.bg-grid-pattern {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(10,174,215,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,174,215,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* Navbar */
+/* .site-navbar {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.28s ease, background-color 0.28s ease, opacity 0.28s ease;
+    will-change: transform, opacity;
+} */
+ /* Update this in style.css */
+.site-navbar {
+    padding: 0.6rem 0; /* Reduced from 1.5rem */
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    will-change: transform, opacity;
+    transition: transform 0.28s ease, background-color 0.28s ease, opacity 0.28s ease;
+}
+/* Inactive State (Blue) */
+#menuToggle {
+    color: #0b4a7d; /* Your brand blue */
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+}
+
+/* Active State (Red) */
+#menuToggle.is-active {
+    color: #bd0000; /* Your Potrack red */
+    transform: rotate(90px); /* Optional: slight tilt for visual feedback */
+}
+
+#menuIcon {
+    width: 32px;
+    height: 32px;
+}
+
+/* style.css */
+
+/* Mobile Menu Slide-in */
+#mobileMenu {
+    position: fixed;
+    top: 0;
+    right: -280px; /* Hidden by default */
+    width: 280px;
+    height: 100vh;
+    background: white;
+    transition: right 0.4s ease-in-out;
+    z-index: 999;
+}
+
+#mobileMenu.active {
+    right: 0; /* Slides into view */
+}
+
+/* Burger Icon Color Logic */
+#menuToggle {
+    color: #0b4a7d; /* Brand Blue (Inactive) */
+    transition: color 0.3s ease;
+}
+
+#menuToggle.is-active {
+    color: #bd0000; /* Brand Red (Active) */
+}
+
+@media (max-width: 480px) {
+    .company-name {
+        font-size: 1.1rem; /* Slightly smaller to fit on one line */
+        white-space: nowrap; /* Forces text to stay on one line */
+        letter-spacing: 0.5px;
+    }
+    
+    .logo-img {
+        width: 35px; /* Slightly smaller logo to give text more room */
+    }
+
+    .nav-content {
+        padding: 0 10px; /* Reduces side padding to maximize center space */
+    }
+}
+
+/* Hide navbar when scrolling down; show when scrolling up */
+.site-navbar.navbar-hidden {
+    /* fully hide off-screen while fading out for consistency */
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.site-navbar {
+    opacity: 1;
+}
+
+/* Hero should account for the navbar height so its content appears visually centered
+   even when the navbar is sticky and overlays the page. JS will set --nav-height. */
+.hero {
+    min-height: calc(100vh - var(--nav-height, 0px));
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo-img {
+    display: block;
+    height: 34px;      /* increased primary logo height */
+    max-width: 200px;  /* allow a bit more width */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Footer styling */
+.footer {
+    background-color: #f8f9fa; /* Light gray background for better readability */
+    color: var(--foreground); /* Dark text for contrast */
+    padding: 1rem 0;
+    border-top: 4px solid #bd0000; /* Brand red top border to mark the footer */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap; /* Ensure no wrap */
+}
+
+/* slightly smaller footer logo */
+.footer .logo-img {
+    height: 48px;
+}
+
+/* responsive adjustments for small screens */
+@media (max-width: 640px) {
+    .logo-img { height: 44px; max-width: 160px; }
+    .footer .logo-img { height: 35px; }
+    .footer-content {
+        flex-direction: column; /* Stack items vertically for better mobile layout */
+        justify-content: center; /* Center items */
+        align-items: center; /* Center alignment */
+        gap: 2rem; /* Increase space between items for less clustering */
+        text-align: center; /* Center text alignment */
+    }
+    .footer .logo {
+        white-space: nowrap; /* Prevent logo and name from wrapping */
+    }
+    .footer .logo span {
+        white-space: nowrap; /* Ensure company name stays in one line */
+    }
+    .footer {
+        padding: 2rem 0; /* Increase padding for more breathing room */
+        font-size: 0.8rem; /* Further reduce font size for mobile */
+    }
+}
+
+.desktop-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.desktop-menu a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.desktop-menu a:hover { color: var(--primary); }
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff; /* ensure readable on cyan button */
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+}
+/* --- BUTTON STYLING --- */
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.btn-lg {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Contact Us Button - Outline Style */
+.btn-outline {
+    background: transparent;
+    color: var(--foreground);
+    border: 1px solid rgba(51, 225, 255, 0.4); /* Cyan Border */
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+}
+
+.btn-outline:hover {
+    background: rgba(51, 225, 255, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(51, 225, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* --- PROFESSIONAL SERVICE CARDS --- */
+.services-grid {
+    /* spacing preserved; layout handled by Bootstrap row/cols */
+    padding: 2rem 0;
+}
+
+.service-card {
+    position: relative;
+    background: var(--card); /* white */
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 6px 18px rgba(12, 25, 36, 0.06);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(51, 225, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.company-name {
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: 1rem;
+    font-size: 3.9rem;
+}
+
+/* Animated Glow Background on Hover */
+.card-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(225deg, rgba(51, 225, 255, 0.15), transparent);
+    border-radius: 0 0 0 100%;
+    transition: all 0.5s ease;
+}
+
+.service-card:hover .card-glow {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(225deg, rgba(51, 225, 255, 0.3), transparent);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(51, 225, 255, 0.1);
+    border: 1px solid rgba(51, 225, 255, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card-accent-line {
+    width: 40px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.card-accent-line.secondary { background: var(--secondary); }
+.card-accent-line.accent { background: #0b4a7d; }
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+    color: var(--primary);
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.feature-list .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+/* Hero Section */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.glow-orb {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.orb-1 { top: 10%; left: 10%; background: var(--primary); }
+.orb-2 { bottom: 10%; right: 10%; background: var(--accent); }
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    max-width: 900px;
+}
+
+/* Use Agency font creatively on the landing hero */
+.hero h1 {
+    font-family: 'AgencyFB', 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--foreground);
+    text-shadow: 0 6px 30px rgba(10,174,215,0.06);
+}
+
+.hero .badge {
+    font-family: 'AgencyFB', 'Rajdhani', sans-serif;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.text-primary { color: var(--primary); }
+.hero h1 .tracking,
+.tracking {
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #bd0000 !important;
+    color: #bd0000 !important;
+}
+
+.text-secondary { color:  #bd0000 !important; }
+
+/* Mobile Menu Logic */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    padding: 1rem 2rem;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-menu.active { display: flex; }
+
+/* Mobile menu button: hide on desktop, show on small screens */
+.mobile-menu-btn {
+    display: none; /* hidden by default (desktop) */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn { display: inline-flex; }
+}
+
+/* Stats section styling */
+.stats {
+    padding: 3.5rem 0;
+    background: linear-gradient(180deg, #f8fbff 0%, #eef6fb 100%);
+}
+
+.stats-grid {
+    /* layout handled by Bootstrap cols; keep width for safety */
+    width: 100%;
+}
+
+.stat-item {
+    background: #ffffff;
+    padding: 1.25rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(12, 25, 36, 0.06);
+    text-align: center;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.55);
+}
+
+.stat-number {
+    display: inline-block;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    .stat-number { font-size: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .desktop-menu { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+}
+/* --- LOGO SIZE FIX --- */
+.logo-link,
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+/* THE FIX: Control the logo size here */
+.site-logo,
+.logo-img {
+    height: 100px;       /* adjust between ~50px–70px to taste */
+    width: auto;        /* keeps aspect ratio */
+    display: block;
+    object-fit: contain; 
+    transition: transform 0.3s ease;
+}
+
+/* Subtle hover effect for professionalism */
+.site-logo:hover,
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* Adjust text size to match logo height */
+.logo-text,
+.logo span {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--foreground);
+    letter-spacing: 1px;
+}
+
+/* Mobile Adjustment: Make it slightly smaller on phones */
+@media (max-width: 768px) {
+    .site-logo,
+    .logo-img {
+        height: 44px;
+    }
+    .logo-text,
+    .logo span {
+        font-size: 1.1rem;
+    }
+}
+
+/* Theme gradient for titles and logo */
+:root {
+    --title-gradient: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.logo span,
+.logo-text {
+    background-image: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'AgencyFB', 'Orbitron', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Apply gradient and stronger weight to hero title */
+.hero h1 {
+    background-image: var(--title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: 1.02;
+}
+
+.section-header h2 {
+    font-family: 'AgencyFB', 'Orbitron', sans-serif;
+    background-image: var(--title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Use variables for common text sizes */
+.service-card h3 { font-size: var(--fs-h3); }
+.service-card p,
+.mission-item p,
+.feature-list li,
+.contact-strip p { font-size: var(--fs-body); }
+.client-chips span { font-size: var(--fs-chip); }
+.value-item { font-size: var(--fs-value); }
+.stat-number { font-size: var(--fs-stat); }
+.logo span, .logo-text { font-size: var(--logo-size); }
+
+/* --- ABOUT SECTION ENHANCEMENTS --- */
+.about {
+    padding: 6rem 0;
+    position: relative;
+}
+
+.section-header.centered {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.about-grid {
+    /* Default: single column stack on narrow screens; gap preserved */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* On wider screens (>760px) show mission/vision side-by-side */
+@media (min-width: 761px) {
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 3rem;
+    }
+}
+
+/* Clientele Chips */
+.info-block h3 {
+    font-family: 'AgencyFB', sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+}
+
+.client-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+}
+
+.client-chips span {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.client-chips span:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 174, 213, 0.15);
+}
+
+/* Core Values Horizontal Bar */
+.values-flex {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.value-item {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+/* Mission Card (Right Side) */
+.mission-card {
+    background: var(--foreground); /* Dark contrast */
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.mission-item {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+}
+
+.mission-item label {
+    display: block;
+    color: var(--primary);
+    font-family: 'AgencyFB', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.mission-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Contact Details */
+.contact-strip {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    border-left: 4px solid var(--secondary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-strip h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.contact-strip p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.icon-inline {
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+
+/* --- TEAM SECTION --- */
+.team { padding: 6rem 0; background: #fff; }
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.team-card {
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.member-image {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: 0.5s ease;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--accent), transparent);
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.team-card:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.member-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.member-info h4 {
+    font-family: 'AgencyFB', sans-serif;
+    font-size: 1.5rem;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+}
+
+.member-info p {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--muted);
+}
+
+/* --- CONTACT MAP SECTION --- */
+.contact-map { padding: 6rem 0; background: var(--background); }
+
+.map-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.location-details {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.loc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.loc-item i {
+    color: var(--primary);
+    padding-top: 4px;
+}
+
+.loc-item span {
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.map-container {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 8px solid white;
+}
+
+/* --- QUOTE MODAL STYLES --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(7, 20, 39, 0.85); /* Matches --foreground opacity */
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.active { display: flex; }
+
+/* Update to existing .modal-content or add below */
+/* Update your .modal-content in style.css */
+.modal-content {
+    width: 95%;               /* Mobile-first width */
+    max-width: 650px;         /* Prevents it from looking too wide on laptops */
+    max-height: 85vh;         /* Limits height to 85% of the screen */
+    margin: 2rem auto;
+    overflow-y: auto;        /* Allows scrolling inside the modal */
+    padding: 2.5rem;
+    position: relative;
+    background: var(--card);
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    scrollbar-width: thin;    /* Modern scrollbar for Firefox */
+    scrollbar-color: var(--primary) transparent;
+}
+
+/* Custom scrollbar for Chrome/Edge/Safari */
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+/* Ensure form rows stack better on very small heights */
+@media (max-height: 750px) {
+    .modal-header h3 { font-size: 1.5rem; }
+    .modal-content { padding: 1.5rem; }
+    .form-group { margin-bottom: 0.8rem; }
+}
+/* Ensure the form inside doesn't cause horizontal overflow */
+.tech-form {
+    width: 100%;
+    overflow-x: hidden;
+}
+.close-modal {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.modal-header { margin-bottom: 2rem; text-align: center; }
+.modal-header h3 { font-family: 'AgencyFB', sans-serif; font-size: 2.2rem; letter-spacing: 1px; }
+
+
+
+
+/* Form Elements */
+.tech-form .form-group { margin-bottom: 1.25rem; }
+.tech-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.tech-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.tech-form input, 
+.tech-form select, 
+.tech-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.tech-form input:focus, 
+.tech-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(10, 174, 215, 0.1);
+}
+
+.btn-full { width: 100%; margin-top: 1rem; font-size: 1.1rem; }
+
+/* Technical Feature Grid */
+.feature-list-tech {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.feature-list-tech li {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--muted);
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-list-tech i {
+    color: var(--primary);
+    width: 18px;
+}
+
+/* Advantage Pills */
+.advantage-pill {
+    background: rgba(10, 174, 215, 0.05);
+    border: 1px solid var(--primary);
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.advantage-pill:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Light Theme Extensions */
+.bg-light-gray { background-color: #f8f9fa; }
+.bg-light-blue { background-color: #e3f2fd; color: #0d6efd; }
+.bg-light-red { background-color: #fee2e2; color: #dc2626; }
+
+.tech-tag {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.blueprint-section {
+    background-color: #f1f5f9;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 0);
+    background-size: 20px 20px;
+}
+
+/* .blueprint-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+} */
+
+/* Reduce padding inside the blueprint card to give more room to text */
+.blueprint-card {
+    padding: 2.5rem !important; /* Reduced from p-5 (3rem) */
+    margin-bottom: 20px;
+}
+
+/* Add better breathing room for the individual columns */
+.blueprint-card .col-md-4 {
+    padding: 0 20px;
+    margin-bottom: 1.5rem; /* Helps on mobile view */
+}
+
+/* Ensure the blueprint section itself has enough margin from other sections */
+.blueprint-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Remove borders on mobile to prevent a cluttered look */
+@media (max-width: 768px) {
+    .border-end-md {
+        border-right: none !important;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+    }
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.border-dashed { border: 2px dashed #cbd5e1; }
+
+.badge-engineering {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.pulse-dot-green {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: pulse 2s infinite;
+}
+
+:root {
+    --primary: #0aaed7;
+    --secondary: #bd0000;
+    --bg-light: #f8fbff;
+}
+
+/* 1. Kinetic Background Elements */
+.fixed-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -2;
+}
+
+.scan-line {
+    position: fixed;
+    top: 0; width: 100%; height: 5px;
+    background: rgba(10, 174, 215, 0.1);
+    z-index: 1000;
+    pointer-events: none;
+    animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* 2. Glow Orbs (Subtle in light mode) */
+.glow-orb {
+    position: absolute;
+    width: 400px; height: 400px;
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.4;
+}
+.orb-1 { top: 10%; right: -10%; background: rgba(10, 174, 215, 0.2); }
+.orb-2 { bottom: 10%; left: -10%; background: rgba(189, 0, 0, 0.1); }
+
+/* 3. Revealed Animations */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* 4. Evolved Service Cards */
+.service-card-evolved {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card-evolved:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.service-card-evolved.featured {
+    border: 2px solid var(--primary);
+    background: linear-gradient(145deg, #ffffff, #f0f9ff);
+}
+
+/* 5. Navigator Tech UI */
+.bg-dark-soft { background: #0f172a; }
+.tech-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.device-mockup {
+    position: relative;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.scan-bar {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    animation: device-scan 4s ease-in-out infinite;
+}
+
+@keyframes device-scan {
+    0%, 100% { top: 0%; }
+    50% { top: 100%; }
+}
+
+/* 6. Blueprint Section */
+.blueprint-card {
+    background: white;
+    padding: 4rem;
+    border: 1px solid #0aaed7;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 50px rgba(10, 174, 215, 0.05);
+}
+
+.blueprint-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(10, 174, 215, 0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(10, 174, 215, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.btn-primary-glow {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 0 0px rgba(10, 174, 215, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary-glow:hover {
+    box-shadow: 0 0 20px rgba(10, 174, 215, 0.6);
+    transform: scale(1.05);
+}
+
+/* Entrance Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Staggered Delays */
+.delay-3 { animation-delay: 0.3s; }
+
+/* Pulse Glow Effect for the Zap Icon */
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(10, 174, 214, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(10, 174, 214, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(10, 174, 214, 0); }
+}
+
+.pulse-glow {
+    animation: pulse-border 2s infinite;
+}
+
+/* Specific Hover for Electrical Card */
+.feature-card-light.border-primary:hover {
+    border-color: var(--primary);
+    background: linear-gradient(to bottom, #ffffff, #f0faff);
+    transition: all 0.3s ease;
+}
+
+
+#services {
+    position: relative;
+    overflow: hidden;
+}
+
+#services > .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+.hero-light {
+    background-color: var(--background);
+    background-image: 
+        linear-gradient(rgba(10, 174, 215, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 174, 215, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center center;
+    position: relative;
+}
+
+/* Add a subtle glow behind the text */
+.hero-light .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-light::after {
+    content: "";
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    background: var(--primary);
+    filter: blur(150px);
+    opacity: 0.1;
+    top: 10%;
+    left: 30%;
+    pointer-events: none;
+}
+
+/* Hero Carousel Styling */
+/* Carousel Container & Image */
+.carousel-img-container {
+    position: relative;
+    height: 85vh;
+    min-height: 500px;
+    background: #071427;
+}
+
+.carousel-img-container-1{
+     position: relative;
+    height: 85vh;
+    min-height: 500px;
+    /* background: #f0f9ff; */
+}
+
+.carousel-img-container img {
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6; /* Darkens image to make text readable */
+}
+
+/* Custom Caption Positioning */
+.carousel-caption-custom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    z-index: 10;
+    color: white;
+    padding: 0 1rem;
+}
+
+/* Hover-only Manual Controls */
+.custom-nav {
+    width: 60px;
+    height: 60px;
+    background: rgba(10, 174, 215, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0; /* Hidden by default */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0 20px;
+}
+
+/* Reveal when cursor is in the carousel area */
+#heroCarousel:hover .custom-nav {
+    opacity: 1;
+    background: var(--primary);
+}
+
+.custom-nav:hover {
+    background: var(--accent) !important;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Entrance Animations */
+.animate-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.active .animate-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+    .tech-form .form-row { grid-template-columns: 1fr; }
+    .modal-content { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .map-layout { grid-template-columns: 1fr; }
+    .map-container { height: 300px; }
+}
+
+
+
+/* Responsive */
+@media (max-width: 992px) {
+    .about-sidebar { order: -1; }
+}
+
+/* Medium screens (<=1199px) — slightly reduce headings */
+@media (max-width: 1199px) {
+    :root {
+        --fs-h1: 3.75rem;
+        --fs-h2: 2rem;
+        --fs-h3: 1.25rem;
+        --fs-body: 0.98rem;
+        --fs-chip: 0.9rem;
+        --fs-value: 0.82rem;
+        --fs-stat: 2rem;
+        --logo-size: 1.3rem;
+    }
+}
+
+/* Small / tablet (<=991px) */
+@media (max-width: 991px) {
+    :root {
+        --fs-h1: 3rem;
+        --fs-h2: 1.8rem;
+        --fs-h3: 1.15rem;
+        --fs-body: 0.96rem;
+        --fs-chip: 0.88rem;
+        --fs-value: 0.8rem;
+        --fs-stat: 1.8rem;
+        --logo-size: 1.2rem;
+    }
+    .about-grid { gap: 2rem; }
+}
+
+/* Mobile (<=767px) — compact sizes */
+@media (max-width: 767px) {
+    :root {
+        --fs-h1: 2.4rem;
+        --fs-h2: 1.5rem;
+        --fs-h3: 1rem;
+        --fs-body: 0.95rem;
+        --fs-chip: 0.8rem;
+        --fs-value: 0.75rem;
+        --fs-stat: 1.5rem;
+        --logo-size: 1.05rem;
+    }
+    .hero { padding: 3rem 0; }
+    .client-chips { gap: 0.5rem; }
+    .client-chips span { padding: 0.45rem 0.9rem; }
+    .mission-card { padding: 1.6rem; }
+}
+
+/* Navigator .tech-tag animations: pop-in, stagger, hover shimmer */
+.tech-tag {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(12,25,36,0.06);
+    transform-origin: center;
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    animation: tech-pop 600ms cubic-bezier(.2,.9,.25,1) forwards;
+    transition: transform 210ms ease, box-shadow 210ms ease, border-color 210ms ease, background 210ms ease;
+}
+
+@keyframes tech-pop {
+    0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    60% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Staggered entrance for the navigator feature tags (up to 8 items) */
+#navigator .row.g-3 > .col-6:nth-child(1) .tech-tag { animation-delay: 0.04s; }
+#navigator .row.g-3 > .col-6:nth-child(2) .tech-tag { animation-delay: 0.10s; }
+#navigator .row.g-3 > .col-6:nth-child(3) .tech-tag { animation-delay: 0.18s; }
+#navigator .row.g-3 > .col-6:nth-child(4) .tech-tag { animation-delay: 0.24s; }
+#navigator .row.g-3 > .col-6:nth-child(5) .tech-tag { animation-delay: 0.30s; }
+#navigator .row.g-3 > .col-6:nth-child(6) .tech-tag { animation-delay: 0.36s; }
+#navigator .row.g-3 > .col-6:nth-child(7) .tech-tag { animation-delay: 0.44s; }
+#navigator .row.g-3 > .col-6:nth-child(8) .tech-tag { animation-delay: 0.52s; }
+
+/* Hover interactions */
+.tech-tag:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(10,174,215,0.12);
+    border-color: rgba(10,174,215,0.12);
+    background: linear-gradient(90deg, rgba(10,174,215,0.03), rgba(11,74,125,0.02));
+}
+
+/* Subtle shimmer effect on hover using a pseudo-element */
+.tech-tag::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    opacity: 0;
+}
+
+@keyframes shimmer {
+    0% { left: -60%; opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { left: 160%; opacity: 0; }
+}
+
+.tech-tag:hover::after {
+    animation: shimmer 700ms linear forwards;
+    opacity: 1;
+}
+
+/* Optional: allow manual reveal by adding `revealed` to the parent column (for JS triggers) */
+.row.g-3 > .col-6.revealed .tech-tag {
+    animation-play-state: running;
+}
+/* WhatsApp Tech-Branding */
+.whatsapp-float-tech {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    z-index: 9999;
+    font-family: 'Rajdhani', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.wa-icon-box {
+    width: 60px;
+    height: 60px;
+    background: #0b4a7d; /* Your brand blue */
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(11, 74, 125, 0.3);
+    border: 2px solid #bd0000; /* Potrack Red */
+}
+
+.wa-text-box {
+    background: white;
+    padding: 10px 15px;
+    margin-right: -10px;
+    padding-right: 25px;
+    border-radius: 8px 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+}
+
+.wa-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.wa-status {
+    font-size: 11px;
+    color: #bd0000; /* Potrack Red */
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Pulsing effect on the red status */
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #bd0000;
+    border-radius: 12px;
+    animation: wa-pulse 2s infinite;
+}
+
+@keyframes wa-pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* style.css */
+
+/* 1. The Hidden State */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+    /* This ensures they don't take up click space while invisible */
+    pointer-events: none; 
+}
+
+/* 2. The Visible State */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 3. Staggered Delays for the "One by One" feel */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.25s; }
+.reveal-delay-3 { transition-delay: 0.4s; }
+.reveal-delay-4 { transition-delay: 0.55s; }
+/* Hover Effects */
+.whatsapp-float-tech:hover {
+    transform: translateY(-5px);
+}
+
+.contact-link {
+    color: inherit; /* Keeps the muted gray color */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #bd0000; /* Turns Potrack Red when hovered */
+    text-decoration: underline;
+}
+.whatsapp-float-tech:hover .wa-icon-box {
+    background: #bd0000;
+    border-color: #0b4a7d;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .wa-text-box { display: none; }
+    .whatsapp-float-tech { right: 20px; bottom: 20px; }
+}
+/* Hide text on very small screens to keep it a circle */
+@media (max-width: 480px) {
+    .whatsapp-text {
+        display: none;
+    }
+    .whatsapp-float {
+        padding: 15px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Services: card entrance, stagger, hover and icon pop */
+.card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.995);
+    transition: transform 280ms cubic-bezier(.2,.9,.25,1), box-shadow 280ms, border-color 200ms;
+    animation: feature-pop 560ms cubic-bezier(.2,.9,.25,1) forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes feature-pop {
+    0% { opacity: 0; transform: translateY(28px) scale(0.98); }
+    60% { opacity: 1; transform: translateY(-8px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Stagger entrance for the four service cards */
+#services .row.g-4 > .col-md-6:nth-child(1) .card { animation-delay: 0.06s; }
+#services .row.g-4 > .col-md-6:nth-child(2) .card { animation-delay: 0.14s; }
+#services .row.g-4 > .col-md-6:nth-child(3) .card { animation-delay: 0.22s; }
+#services .row.g-4 > .col-md-6:nth-child(4) .card { animation-delay: 0.30s; }
+
+/* Hover lift + stronger shadow */
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 22px 48px rgba(11,74,125,0.12);
+    border-color: rgba(10,174,215,0.12);
+}
+
+/* Icon pop inside the card */
+.card .icon-circle {
+    transition: transform 280ms cubic-bezier(.2,.9,.25,1), box-shadow 280ms;
+    transform: translateY(0) scale(1);
+}
+.card:hover .icon-circle {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 10px 30px rgba(10,174,215,0.08);
+}
+
+/* Subtle pulsing for featured cards (optional) */
+.card.featured .icon-circle { animation: icon-pulse 1.6s ease-in-out infinite alternate; }
+@keyframes icon-pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* Reveal hook for JS-controlled scroll reveals */
+#services .row.g-4 > .col-md-6.revealed .card { animation-play-state: running; }
+
+/* Mobile: reduce motion & disable large hover transforms */
+@media (max-width: 768px) {
+    .card { animation-duration: 480ms; padding: 0; }
+    .card .card-body { padding: 1rem; }
+    .card:hover { transform: none; box-shadow: 0 8px 20px rgba(12,25,36,0.06); }
+    .card .card-img-top { height: 350px !important; object-fit: cover; }
+}

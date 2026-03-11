@@ -1,0 +1,19 @@
+<svg width="473" height="666" viewBox="0 0 473 666" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_53_164)">
+<rect x="-543.985" y="528.31" width="736.712" height="685.187" rx="65" transform="rotate(-45 -543.985 528.31)" fill="white"/>
+<rect x="-527.721" y="528.31" width="713.712" height="662.187" rx="53.5" transform="rotate(-45 -527.721 528.31)" stroke="#F5F5F5" stroke-opacity="0.24" stroke-width="23"/>
+</g>
+<defs>
+<filter id="filter0_d_53_164" x="-555.361" y="4.95911e-05" width="1028.19" height="1028.19" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="3" operator="erode" in="SourceAlpha" result="effect1_dropShadow_53_164"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="20.65"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_53_164"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_53_164" result="shape"/>
+</filter>
+</defs>
+</svg>
